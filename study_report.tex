@@ -1,0 +1,154 @@
+﻿\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\captionsetup{labelfont=bf,font=small}
+
+\title{\textbf{Empirical Comparison of Maintainability in AI-Generated vs. Human-Authored Pull Requests: Code Complexity, Repository Activity, and Code Review Perspectives}}
+\author{Empirical Software Engineering Study Report \\ \small Dataset Source: \texttt{hao-li/AIDev} (Matched Pair Analysis)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We conduct a paired empirical study over $400$ matched pull request (PR) pairs ($328$ successfully cloned repositories) sampled from the \texttt{hao-li/AIDev} dataset. We evaluate code complexity using Lizard and Radon across full-repository snapshots and PR-modified files, measure 180-day repository commit activity, and analyze $325$ linked substantive code review comments ($140$ on AI PRs vs.\ $185$ on human PRs) across $57$ active commented pairs. Using non-parametric Wilcoxon signed-rank tests, rank-biserial correlation ($r$), and Hodges--Lehmann median differences, we observe no statistically significant differences at $\alpha = 0.05$ across complexity or review comment volume, alongside small near-threshold tendencies in snapshot Lizard cyclomatic complexity ($p = 0.0548$, $r = -0.2015$) and 180-day repository commit counts ($p = 0.0588$, $r = 0.1741$). Qualitative review feedback centers predominantly on design and documentation ($235/325$ comments), testing and coverage ($43$), and error handling and correctness ($33$).
+\end{abstract}
+
+\section{Introduction}
+Software maintainability shapes how easily code can be understood, modified, extended, and verified over time. Using a matched-pair comparison of AI-authored and human-authored PRs within shared repository contexts, this study examines:
+\begin{itemize}
+    \item \textbf{RQ1 (Code Complexity):} How do Lizard CCN and Radon CC compare between AI and human PRs across repository snapshots and PR-changed files?
+    \item \textbf{RQ2 (Repository Activity):} How does 180-day repository commit activity differ between matched AI and human PR contexts?
+    \item \textbf{RQ3 (Code Review Feedback):} How do substantive code review comment counts and thematic categories compare between AI and human PRs?
+\end{itemize}
+
+\section{Dataset and Pipeline Architecture}
+Our dataset comprises $400$ matched PR pairs from \texttt{hao-li/AIDev}, with $328$ pairs ($82.0\%$) having repositories cloned locally (\texttt{clone\_ok = True}). Substantive review comments were filtered (removing bots and trivial/short comments under $20$ normalized characters) and linked via PR URLs to matched AI and human PRs, yielding $325$ linked substantive comments across $57$ active pairs.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=0.8cm and 1.0cm,
+    box/.style={draw, rounded corners=3pt, minimum height=0.8cm, align=center, font=\small},
+    arr/.style={->, thick}
+]
+\node[box] (aid) {\textbf{AIDev Matched Pairs}\\$400$ Pairs ($328$ Cloned)};
+\node[box, below=of aid] (rev) {\textbf{Review Comments}\\Raw \& Processed Corpora};
+\node[box, right=of aid] (gitc) {\textbf{Git \& Complexity}\\180-Day Commits\\Snapshot \& PR-Diff\\(Lizard CCN, Radon CC)};
+\node[box, right=of rev] (link) {\textbf{URL Linker \& Filter}\\Bot/Trivial Filter\\PR Linking \& Themes};
+\node[box, right=of gitc, yshift=-0.55cm] (art) {\textbf{Outputs \& Stats}\\Wilcoxon $p$, Rank-$r$, HL Diff\\Summary JSON/MD \& Plots};
+
+\draw[arr] (aid) -- (gitc);
+\draw[arr] (aid.east) -- ++(0.4,0) |- (link.west);
+\draw[arr] (rev) -- (link);
+\draw[arr] (gitc.east) -- ++(0.4,0) |- (art.west);
+\draw[arr] (link.east) -- ++(0.4,0) |- (art.west);
+\end{tikzpicture}%
+}
+\caption{End-to-end data extraction, comment linking, and paired statistical evaluation pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Methodology}
+We compute paired differences $d_i = x_{\text{AI},i} - x_{\text{Human},i}$ and evaluate them with the Wilcoxon signed-rank test ($p$-value), rank-biserial correlation ($r$) over non-zero pairs, and Hodges--Lehmann non-zero median difference (HL Diff), alongside means, medians, and win/tie/loss counts ($\text{AI} > / == / < \text{Human}$).
+
+\section{Findings}
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Paired Quantitative Comparisons Between AI and Human Pull Requests}
+\label{tab:paired_results}
+\begin{tabularx}{\textwidth}{l r r r r r r r}
+\toprule
+\textbf{Metric} & \textbf{N (NZ)} & \textbf{AI Mean / Med} & \textbf{Hu Mean / Med} & \textbf{AI--Hu Mean} & \textbf{HL Diff} & \textbf{Rank-$r$} & \textbf{Wilcoxon $p$} \\
+\midrule
+180-Day Repo Commits & 328 (156) & 880.71 / 279.5 & 942.48 / 312.0 & -61.7683 & 29.5000 & 0.1741 & 0.058796 \\
+Snapshot Lizard Avg CCN & 301 (121) & 2.9659 / 2.5720 & 3.0200 / 2.5980 & -0.0542 & -0.0370 & -0.2015 & 0.054781 \\
+PR-Changed Lizard Avg CCN & 194 (75) & 3.5803 / 2.9140 & 3.8217 / 2.9275 & -0.2414 & 0.0720 & -0.0772 & 0.561334 \\
+Snapshot Radon Avg CC & 124 (38) & 3.5455 / 2.9560 & 3.5167 / 2.8740 & 0.0288 & -0.0715 & -0.1120 & 0.547178 \\
+PR-Changed Radon Avg CC & 67 (20) & 5.1926 / 3.9330 & 5.4545 / 3.8220 & -0.2619 & -0.2095 & -0.0857 & 0.736875 \\
+Substantive Comments (All 400) & 400 (51) & 0.3500 / 0.0000 & 0.4625 / 0.0000 & -0.1125 & 1.0000 & 0.0211 & 1.000000 \\
+Substantive Comments (Active 57) & 57 (51) & 2.4561 / 1.0000 & 3.2456 / 0.0000 & -0.7895 & 1.0000 & 0.0211 & 1.000000 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of $325$ Linked Substantive Review Comments by Theme}
+\label{tab:themes}
+\begin{tabular}{l r r}
+\toprule
+\textbf{Review Theme} & \textbf{Count} & \textbf{Share (\%)} \\
+\midrule
+\texttt{design\_and\_documentation} & 235 & 72.31\% \\
+\texttt{testing\_and\_coverage} & 43 & 13.23\% \\
+\texttt{error\_handling\_and\_correctness} & 33 & 10.15\% \\
+\texttt{readability\_and\_complexity} & 9 & 2.77\% \\
+\texttt{security\_and\_safety} & 3 & 0.92\% \\
+\texttt{performance\_and\_resource} & 2 & 0.62\% \\
+\midrule
+\textbf{Total} & \textbf{325} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{figures/01_complexity_means_and_stats.png}{\includegraphics[width=\textwidth]{figures/01_complexity_means_and_stats.png}}{\fbox{Missing: 01\_complexity\_means\_and\_stats.png}}
+    \caption{Complexity means, $n$, $p$, and $r$}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{figures/03_repo_commits_180d.png}{\includegraphics[width=\textwidth]{figures/03_repo_commits_180d.png}}{\fbox{Missing: 03\_repo\_commits\_180d.png}}
+    \caption{180-day repository commits (log scale)}
+\end{subfigure}
+\vskip\baselineskip
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{figures/05_review_comments_by_theme.png}{\includegraphics[width=\textwidth]{figures/05_review_comments_by_theme.png}}{\fbox{Missing: 05\_review\_comments\_by\_theme.png}}
+    \caption{Substantive comments by theme ($N=325$)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{figures/06_dataset_coverage_funnel.png}{\includegraphics[width=\textwidth]{figures/06_dataset_coverage_funnel.png}}{\fbox{Missing: 06\_dataset\_coverage\_funnel.png}}
+    \caption{Sample coverage across stages}
+\end{subfigure}
+\caption{Visualizations of complexity, repository activity, review themes, and dataset coverage.}
+\label{fig:results_grid}
+\end{figure}
+
+\section{Discussion, Limitations, and Threats to Validity}
+No metric reaches $p < 0.05$, indicating comparable complexity and review comment volume between AI and human PRs in matched settings, while near-threshold values in snapshot Lizard CCN ($p = 0.0548$, $r = -0.2015$) and 180-day commits ($p = 0.0588$, $r = 0.1741$) warrant cautious interpretation. Key limitations include zero-inflation in review comments ($343/400$ pairs with zero comments; $57$ active pairs), Python-only Radon coverage ($N=124$ snapshot, $N=67$ PR-diff), rule-based keyword theme classification, and reliance on static cyclomatic complexity as a maintainability proxy. Internal, external, construct, and conclusion validity threats follow standard empirical software engineering boundaries for open-source matched PR samples.
+
+\section{Conclusion}
+Across $400$ matched AI vs.\ human PR pairs ($328$ cloned), complexity, 180-day commit activity, and $325$ linked substantive review comments show no statistically significant differences at $\alpha = 0.05$, with review comments concentrated in design and documentation ($235$), testing ($43$), and error handling ($33$).
+
+\end{document}
