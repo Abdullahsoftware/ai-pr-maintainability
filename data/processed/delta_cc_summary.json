@@ -1,0 +1,92 @@
+{
+  "sha_audit": {
+    "ai": {
+      "pr_ref_match": 234,
+      "timestamp_match": 18,
+      "missing": 2,
+      "fallback_commit_before_merge": 56
+    },
+    "human": {
+      "pr_ref_match": 248,
+      "missing": 2,
+      "fallback_commit_before_merge": 41,
+      "timestamp_match": 19
+    }
+  },
+  "primary_outcomes": [
+    {
+      "Measure": "PR-level Delta-CC (Lizard CCN)",
+      "n": 137,
+      "NZ": 125,
+      "Repos": 61,
+      "AI_mean": 0.0927,
+      "AI_med": 0.0,
+      "Hu_mean": 0.0159,
+      "Hu_med": 0.0,
+      "Mean_diff": 0.0768,
+      "Med_NZ_diff": 0.0321,
+      "r": 0.2312,
+      "AI_gt_Hu": 74,
+      "Equal": 12,
+      "AI_lt_Hu": 51,
+      "Wilcoxon_p": 0.02487,
+      "Repo_lvl_p": 0.2941,
+      "One_pair_p": 0.5478,
+      "Boot_CI": [
+        -0.0033,
+        0.038
+      ],
+      "GEE_b": 0.0164,
+      "GEE_p": 0.1203,
+      "MixedLM_b": 0.0147,
+      "MixedLM_p": 0.3497,
+      "AdjGEE_b": 0.0178,
+      "AdjGEE_CI": [
+        -0.0035,
+        0.0391
+      ],
+      "AdjGEE_p": 0.1016,
+      "Spearman_rho": 0.1272,
+      "Spearman_p": 0.1386,
+      "Holm_Wilcoxon_p_m2": 0.0497,
+      "Holm_AdjGEE_p_m2": 0.2032
+    },
+    {
+      "Measure": "PR-level Delta-CC (Radon CC)",
+      "n": 41,
+      "NZ": 39,
+      "Repos": 18,
+      "AI_mean": 0.102,
+      "AI_med": 0.0,
+      "Hu_mean": 0.1248,
+      "Hu_med": 0.0235,
+      "Mean_diff": -0.0227,
+      "Med_NZ_diff": -0.0296,
+      "r": -0.109,
+      "AI_gt_Hu": 17,
+      "Equal": 2,
+      "AI_lt_Hu": 22,
+      "Wilcoxon_p": 0.553118,
+      "Repo_lvl_p": 0.3247,
+      "One_pair_p": 0.3927,
+      "Boot_CI": [
+        -0.0406,
+        0.0469
+      ],
+      "GEE_b": 0.0046,
+      "GEE_p": 0.8337,
+      "MixedLM_b": 0.0041,
+      "MixedLM_p": 0.8627,
+      "AdjGEE_b": 0.0067,
+      "AdjGEE_CI": [
+        -0.0341,
+        0.0474
+      ],
+      "AdjGEE_p": 0.7481,
+      "Spearman_rho": 0.0243,
+      "Spearman_p": 0.8801,
+      "Holm_Wilcoxon_p_m2": 0.5531,
+      "Holm_AdjGEE_p_m2": 0.7481
+    }
+  ]
+}

@@ -21,3 +21,27 @@ data/processed/*.csv
 *.fdb_latexmk
 *.synctex.gz
 !data/processed/pair_ids.csv
+
+# Secrets & environment
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Raw AIDev data, clones & large files
+data/raw/
+repos/
+clones/
+*.parquet
+*.zip
+
+# Raw comment sheets & temporary console logs
+coder1_blind.csv
+coder2_blind.csv
+validation_sheet.csv
+validation_sheet_coded.csv
+validation_sheet_key.csv
+audit_output.txt
+audit_output2.txt
+new_extra.txt
+new_robustness.txt

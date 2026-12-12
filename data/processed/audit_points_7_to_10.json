@@ -1,0 +1,623 @@
+{
+  "strict_attrition_exact": {
+    "ai_lizard": {
+      "valid_strict": 163,
+      "added_or_deleted_code_only_no_before_after": 14,
+      "docs_config_or_unsupported_lang_only": 69,
+      "unresolved_or_fallback_sha": 58,
+      "modified_code_no_parseable_functions_or_too_large": 6
+    },
+    "hu_lizard": {
+      "valid_strict": 152,
+      "added_or_deleted_code_only_no_before_after": 10,
+      "docs_config_or_unsupported_lang_only": 95,
+      "unresolved_or_fallback_sha": 43,
+      "empty_or_root_diff": 3,
+      "modified_code_no_parseable_functions_or_too_large": 7
+    },
+    "ai_radon": {
+      "no_python_files": 204,
+      "unresolved_or_fallback_sha": 58,
+      "valid_strict": 38,
+      "modified_code_no_parseable_functions_or_too_large": 6,
+      "added_or_deleted_code_only_no_before_after": 4
+    },
+    "hu_radon": {
+      "no_python_files": 214,
+      "unresolved_or_fallback_sha": 43,
+      "empty_or_root_diff": 3,
+      "valid_strict": 41,
+      "added_or_deleted_code_only_no_before_after": 5,
+      "modified_code_no_parseable_functions_or_too_large": 4
+    }
+  },
+  "agent_repo_check": {
+    "Claude_Code": {
+      "n_pairs": 20,
+      "n_repos": 13,
+      "mean_diff_CCN": 0.1864,
+      "repo_lvl_wilcoxon_p": 0.0342,
+      "cluster_boot_95CI_CCN": [
+        -0.0368,
+        0.3927
+      ]
+    },
+    "Devin": {
+      "n_pairs": 22,
+      "n_repos": 13,
+      "mean_diff_CCN": 0.2173,
+      "repo_lvl_wilcoxon_p": 0.0081,
+      "cluster_boot_95CI_CCN": [
+        0.0761,
+        0.4498
+      ]
+    },
+    "Copilot": {
+      "n_pairs": 9,
+      "n_repos": 4,
+      "mean_diff_CCN": -0.235,
+      "repo_lvl_wilcoxon_p": null,
+      "cluster_boot_95CI_CCN": [
+        -0.434,
+        -0.055
+      ]
+    },
+    "OpenAI_Codex": {
+      "n_pairs": 35,
+      "n_repos": 25,
+      "mean_diff_CCN": 0.0054,
+      "repo_lvl_wilcoxon_p": 0.709,
+      "cluster_boot_95CI_CCN": [
+        -0.1991,
+        0.2327
+      ]
+    },
+    "Leave_Codex_Out": {
+      "n_pairs": 64,
+      "n_repos": 31,
+      "mean_diff_CCN": 0.1095,
+      "repo_lvl_wilcoxon_p": 0.0767,
+      "cluster_boot_95CI_CCN": [
+        -0.0004,
+        0.2214
+      ]
+    }
+  },
+  "point5_hf_verification": {
+    "local_metadata": {
+      "all_user.parquet.metadata": [
+        "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+        "d56df8653b59cccae68677dd7a07fd53f987ebeb0fd96ba065d1c9a456a9d6e1",
+        "1796488679.9107034"
+      ],
+      "pr_review_comments.parquet.metadata": [
+        "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+        "40c164f9bc8c7837bd501d19de62b65b46035842a8132a77560c087a896d7b61",
+        "1796488679.631451"
+      ],
+      "pull_request.parquet.metadata": [
+        "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+        "a9341e2ef692ae4220830b046da228000becc623a1591c5634728d78c331c32b",
+        "1796488679.3492389"
+      ]
+    },
+    "hf_hub_check": {
+      "current_main_sha": "b8dc67df93e7c11f6f20c84129db7232eb1ec253",
+      "last_modified": "2026-10-21 23:21:54+00:00",
+      "files": [
+        ".gitattributes",
+        ".gitignore",
+        "AIDev_new_figure.png",
+        "AIDev_new_table.png",
+        "README.md",
+        "aidev_logo.png",
+        "all_pull_request.parquet",
+        "all_repository.parquet",
+        "all_user.parquet",
+        "issue.parquet",
+        "pr_comments.parquet",
+        "pr_commit_details.parquet",
+        "pr_commits.parquet",
+        "pr_review_comments.parquet",
+        "pr_reviews.parquet",
+        "pr_timeline.parquet",
+        "pull_request.parquet",
+        "related_issue.parquet",
+        "repository.parquet",
+        "scripts/README.md",
+        "scripts/dataset_overview.py",
+        "scripts/language_usage.py",
+        "scripts/load_aidev.py",
+        "scripts/productivity.py",
+        "scripts/requirements.txt"
+      ]
+    }
+  },
+  "point6_dec5_cutoff": {
+    "cutoff_from_2026_12_05": "2026-06-08 19:55:39+00:00",
+    "n_complete_pairs": 304,
+    "n_truncated_pairs": 6,
+    "complete_wilcoxon_p": 0.05516,
+    "complete_spearman_rho": -0.4645,
+    "complete_spearman_p": 1.1353619848711022e-17
+  },
+  "point7_population_comments": {
+    "rc_columns": [
+      "id",
+      "pull_request_review_id",
+      "user",
+      "user_type",
+      "diff_hunk",
+      "path",
+      "position",
+      "original_position",
+      "commit_id",
+      "original_commit_id",
+      "body",
+      "pull_request_url",
+      "created_at",
+      "updated_at",
+      "in_reply_to_id"
+    ],
+    "total_raw_comments": 291248,
+    "nonbot_comments": 223092,
+    "substantive_ge20_comments": 212783,
+    "candidate_ai_prs_231k": {
+      "join_mode": "repo_number_url_join",
+      "n_merged_PRs": 231214,
+      "n_with_nonbot": 26075,
+      "pct_nonbot": 11.28,
+      "n_with_sub_ge20": 25680,
+      "pct_sub_ge20": 11.11,
+      "by_agent": {
+        "Claude_Code": {
+          "n": 115876,
+          "with_sub_ge20": 1347,
+          "pct_sub_ge20": 1.16
+        },
+        "Copilot": {
+          "n": 56668,
+          "with_sub_ge20": 18570,
+          "pct_sub_ge20": 32.77
+        },
+        "Cursor": {
+          "n": 7025,
+          "with_sub_ge20": 1127,
+          "pct_sub_ge20": 16.04
+        },
+        "Devin": {
+          "n": 5549,
+          "with_sub_ge20": 1145,
+          "pct_sub_ge20": 20.63
+        },
+        "Google_Jules": {
+          "n": 2007,
+          "with_sub_ge20": 290,
+          "pct_sub_ge20": 14.45
+        },
+        "OpenAI_Codex": {
+          "n": 44089,
+          "with_sub_ge20": 3201,
+          "pct_sub_ge20": 7.26
+        }
+      }
+    },
+    "raw_merged_pull_request_246k": {
+      "join_mode": "repo_number_url_join",
+      "n_merged_PRs": 246777,
+      "n_with_nonbot": 27633,
+      "pct_nonbot": 11.2,
+      "n_with_sub_ge20": 27209,
+      "pct_sub_ge20": 11.03,
+      "by_agent": {
+        "Claude_Code": {
+          "n": 123837,
+          "with_sub_ge20": 1433,
+          "pct_sub_ge20": 1.16
+        },
+        "Copilot": {
+          "n": 59614,
+          "with_sub_ge20": 19484,
+          "pct_sub_ge20": 32.68
+        },
+        "Cursor": {
+          "n": 7475,
+          "with_sub_ge20": 1200,
+          "pct_sub_ge20": 16.05
+        },
+        "Devin": {
+          "n": 6592,
+          "with_sub_ge20": 1391,
+          "pct_sub_ge20": 21.1
+        },
+        "Google_Jules": {
+          "n": 2074,
+          "with_sub_ge20": 296,
+          "pct_sub_ge20": 14.27
+        },
+        "OpenAI_Codex": {
+          "n": 47185,
+          "with_sub_ge20": 3405,
+          "pct_sub_ge20": 7.22
+        }
+      }
+    }
+  },
+  "point8_native_ccn_tost": [
+    {
+      "Measure": "Strict PR-level Delta-CC (Lizard CCN)",
+      "n": 99,
+      "Repos": 52,
+      "Mean_diff_CCN": 0.0727,
+      "SD_diff_CCN": 0.5138,
+      "HL_median_CCN": 0.0333,
+      "HL_95CI_CCN": [
+        0.0,
+        0.0701
+      ],
+      "HL_90CI_CCN": [
+        0.0035,
+        0.062
+      ],
+      "Boot_95CI_CCN": [
+        -0.0343,
+        0.1799
+      ],
+      "Boot_90CI_CCN": [
+        -0.0172,
+        0.1608
+      ],
+      "GEE_est_CCN": 0.07,
+      "GEE_95CI_CCN": [
+        -0.0356,
+        0.1757
+      ],
+      "GEE_90CI_CCN": [
+        -0.0186,
+        0.1587
+      ],
+      "AdjGEE_est_CCN": 0.0895,
+      "AdjGEE_95CI_CCN": [
+        -0.0173,
+        0.1963
+      ],
+      "AdjGEE_90CI_CCN": [
+        -0.0001,
+        0.1791
+      ],
+      "TOST": {
+        "pm_0.25_CCN": {
+          "GEE_TOST_p": 0.00042,
+          "AdjGEE_TOST_p": 0.00161,
+          "Equiv_0.05": true
+        },
+        "pm_0.5_CCN": {
+          "GEE_TOST_p": 0.0,
+          "AdjGEE_TOST_p": 0.0,
+          "Equiv_0.05": true
+        },
+        "pm_1.0_CCN": {
+          "GEE_TOST_p": 0.0,
+          "AdjGEE_TOST_p": 0.0,
+          "Equiv_0.05": true
+        }
+      }
+    },
+    {
+      "Measure": "Strict PR-level Delta-CC (Radon CC)",
+      "n": 23,
+      "Repos": 14,
+      "Mean_diff_CCN": -0.0652,
+      "SD_diff_CCN": 0.6926,
+      "HL_median_CCN": -0.0295,
+      "HL_95CI_CCN": [
+        -0.2127,
+        0.0609
+      ],
+      "HL_90CI_CCN": [
+        -0.1205,
+        0.0374
+      ],
+      "Boot_95CI_CCN": [
+        -0.3707,
+        0.2041
+      ],
+      "Boot_90CI_CCN": [
+        -0.3147,
+        0.1629
+      ],
+      "GEE_est_CCN": -0.066,
+      "GEE_95CI_CCN": [
+        -0.3456,
+        0.2136
+      ],
+      "GEE_90CI_CCN": [
+        -0.3006,
+        0.1687
+      ],
+      "AdjGEE_est_CCN": -0.0446,
+      "AdjGEE_95CI_CCN": [
+        -0.3256,
+        0.2364
+      ],
+      "AdjGEE_90CI_CCN": [
+        -0.2804,
+        0.1912
+      ],
+      "TOST": {
+        "pm_0.25_CCN": {
+          "GEE_TOST_p": 0.09854,
+          "AdjGEE_TOST_p": 0.07598,
+          "Equiv_0.05": false
+        },
+        "pm_0.5_CCN": {
+          "GEE_TOST_p": 0.00117,
+          "AdjGEE_TOST_p": 0.00075,
+          "Equiv_0.05": true
+        },
+        "pm_1.0_CCN": {
+          "GEE_TOST_p": 0.0,
+          "AdjGEE_TOST_p": 0.0,
+          "Equiv_0.05": true
+        }
+      }
+    },
+    {
+      "Measure": "Full PR-level Delta-CC (Lizard CCN)",
+      "n": 137,
+      "Repos": 61,
+      "Mean_diff_CCN": 0.0768,
+      "SD_diff_CCN": 0.5537,
+      "HL_median_CCN": 0.0375,
+      "HL_95CI_CCN": [
+        0.0034,
+        0.0714
+      ],
+      "HL_90CI_CCN": [
+        0.0064,
+        0.0647
+      ],
+      "Boot_95CI_CCN": [
+        -0.0147,
+        0.1706
+      ],
+      "Boot_90CI_CCN": [
+        -0.0001,
+        0.1547
+      ],
+      "GEE_est_CCN": 0.0771,
+      "GEE_95CI_CCN": [
+        -0.0141,
+        0.1683
+      ],
+      "GEE_90CI_CCN": [
+        0.0005,
+        0.1536
+      ],
+      "AdjGEE_est_CCN": 0.0864,
+      "AdjGEE_95CI_CCN": [
+        -0.0091,
+        0.182
+      ],
+      "AdjGEE_90CI_CCN": [
+        0.0062,
+        0.1666
+      ],
+      "TOST": {
+        "pm_0.25_CCN": {
+          "GEE_TOST_p": 0.0001,
+          "AdjGEE_TOST_p": 0.0004,
+          "Equiv_0.05": true
+        },
+        "pm_0.5_CCN": {
+          "GEE_TOST_p": 0.0,
+          "AdjGEE_TOST_p": 0.0,
+          "Equiv_0.05": true
+        },
+        "pm_1.0_CCN": {
+          "GEE_TOST_p": 0.0,
+          "AdjGEE_TOST_p": 0.0,
+          "Equiv_0.05": true
+        }
+      }
+    },
+    {
+      "Measure": "Changed-file Level (Lizard CCN)",
+      "n": 161,
+      "Repos": 64,
+      "Mean_diff_CCN": 0.2387,
+      "SD_diff_CCN": 2.4824,
+      "HL_median_CCN": 0.1715,
+      "HL_95CI_CCN": [
+        -0.0855,
+        0.4275
+      ],
+      "HL_90CI_CCN": [
+        -0.0465,
+        0.3865
+      ],
+      "Boot_95CI_CCN": [
+        -0.1448,
+        0.632
+      ],
+      "Boot_90CI_CCN": [
+        -0.0936,
+        0.57
+      ],
+      "GEE_est_CCN": 0.2352,
+      "GEE_95CI_CCN": [
+        -0.1578,
+        0.6282
+      ],
+      "GEE_90CI_CCN": [
+        -0.0946,
+        0.565
+      ],
+      "AdjGEE_est_CCN": 0.2609,
+      "AdjGEE_95CI_CCN": [
+        -0.1079,
+        0.6297
+      ],
+      "AdjGEE_90CI_CCN": [
+        -0.0486,
+        0.5704
+      ],
+      "TOST": {
+        "pm_0.25_CCN": {
+          "GEE_TOST_p": 0.47051,
+          "AdjGEE_TOST_p": 0.52303,
+          "Equiv_0.05": false
+        },
+        "pm_0.5_CCN": {
+          "GEE_TOST_p": 0.09328,
+          "AdjGEE_TOST_p": 0.10188,
+          "Equiv_0.05": false
+        },
+        "pm_1.0_CCN": {
+          "GEE_TOST_p": 7e-05,
+          "AdjGEE_TOST_p": 4e-05,
+          "Equiv_0.05": true
+        }
+      }
+    },
+    {
+      "Measure": "Changed-file Level (Radon CC)",
+      "n": 50,
+      "Repos": 21,
+      "Mean_diff_CCN": 0.2495,
+      "SD_diff_CCN": 2.8111,
+      "HL_median_CCN": 0.125,
+      "HL_95CI_CCN": [
+        -0.332,
+        0.6105
+      ],
+      "HL_90CI_CCN": [
+        -0.2375,
+        0.5495
+      ],
+      "Boot_95CI_CCN": [
+        -0.4672,
+        0.904
+      ],
+      "Boot_90CI_CCN": [
+        -0.3403,
+        0.8008
+      ],
+      "GEE_est_CCN": 0.2855,
+      "GEE_95CI_CCN": [
+        -0.3198,
+        0.8908
+      ],
+      "GEE_90CI_CCN": [
+        -0.2225,
+        0.7934
+      ],
+      "AdjGEE_est_CCN": 0.1971,
+      "AdjGEE_95CI_CCN": [
+        -0.3872,
+        0.7815
+      ],
+      "AdjGEE_90CI_CCN": [
+        -0.2933,
+        0.6875
+      ],
+      "TOST": {
+        "pm_0.25_CCN": {
+          "GEE_TOST_p": 0.54574,
+          "AdjGEE_TOST_p": 0.4296,
+          "Equiv_0.05": false
+        },
+        "pm_0.5_CCN": {
+          "GEE_TOST_p": 0.24365,
+          "AdjGEE_TOST_p": 0.15483,
+          "Equiv_0.05": false
+        },
+        "pm_1.0_CCN": {
+          "GEE_TOST_p": 0.01034,
+          "AdjGEE_TOST_p": 0.00354,
+          "Equiv_0.05": true
+        }
+      }
+    }
+  ],
+  "point10_blind_validation": {
+    "comment_files_checked": [
+      {
+        "file": "data\\processed\\human_review_comments.parquet",
+        "rows": 223092,
+        "cols": [
+          "id",
+          "pull_request_review_id",
+          "user",
+          "user_type",
+          "diff_hunk",
+          "path",
+          "position",
+          "original_position",
+          "commit_id",
+          "original_commit_id",
+          "body",
+          "pull_request_url",
+          "created_at",
+          "updated_at",
+          "in_reply_to_id"
+        ]
+      },
+      {
+        "file": "data\\processed\\linked_review_comments.csv",
+        "rows": 206,
+        "cols": [
+          "pair_id",
+          "pr_side",
+          "pr_number",
+          "repo_full_name",
+          "source",
+          "user",
+          "path",
+          "theme",
+          "comment_body"
+        ]
+      },
+      {
+        "file": "data\\processed\\linked_review_comments.parquet",
+        "rows": 206,
+        "cols": [
+          "pair_id",
+          "pr_side",
+          "pr_number",
+          "repo_full_name",
+          "source",
+          "user",
+          "path",
+          "theme",
+          "comment_body"
+        ]
+      }
+    ],
+    "selected_206_file": "data\\processed\\linked_review_comments.csv",
+    "blind_csv": "D:\\ai-pr-maintainability\\data\\processed\\blind_validation_62_TO_LABEL.csv",
+    "key_csv": "D:\\ai-pr-maintainability\\data\\processed\\blind_validation_62_KEY.csv",
+    "allowed_themes": [
+      "design_and_documentation",
+      "testing_and_coverage",
+      "error_handling_and_correctness",
+      "readability_and_complexity",
+      "security_and_safety",
+      "performance_and_resource"
+    ],
+    "stratified_counts": {
+      "design_and_documentation": 45,
+      "testing_and_coverage": 9,
+      "error_handling_and_correctness": 3,
+      "readability_and_complexity": 2,
+      "security_and_safety": 2,
+      "performance_and_resource": 1
+    }
+  },
+  "point9_pilot_files": [
+    "prepare_coded_sheet.py",
+    "pr_churn_analysis.py",
+    "validation_sheet_coded.csv",
+    "data\\processed\\pr_churn_180d.csv"
+  ]
+}
