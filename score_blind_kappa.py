@@ -1,9 +1,13 @@
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, classification_report, confusion_matrix
 
-PROC = Path(__file__).resolve().parent / "data" / "processed"
+ROOT = Path(__file__).resolve().parent
+PROC = ROOT / "data" / "processed"
+PUB_BLIND = ROOT / "data" / "public" / "blind_validation_labels.csv"
+
 VALID_THEMES = {
     "design_and_documentation",
     "testing_and_coverage",
@@ -13,14 +17,22 @@ VALID_THEMES = {
     "performance_and_resource",
 }
 
-key_df = pd.read_csv(PROC / "blind_validation_62_KEY.csv")
-hum_df = pd.read_csv(PROC / "blind_validation_62_TO_LABEL.csv")
+if len(sys.argv) > 1:
+    m = pd.read_csv(sys.argv[1])
+    kw_col = "keyword_theme" if "keyword_theme" in m.columns else "theme"
+    y_kw = m[kw_col].astype(str).str.strip()
+    y_hu = m["human_theme"].fillna("").astype(str).str.strip()
+elif (PROC / "blind_validation_62_KEY.csv").exists() and (PROC / "blind_validation_62_TO_LABEL.csv").exists():
+    key_df = pd.read_csv(PROC / "blind_validation_62_KEY.csv")
+    hum_df = pd.read_csv(PROC / "blind_validation_62_TO_LABEL.csv")
+    m = key_df.merge(hum_df[["sample_id", "human_theme"]], on="sample_id", how="left")
+    y_kw = m["theme"].astype(str).str.strip()
+    y_hu = m["human_theme"].fillna("").astype(str).str.strip()
+else:
+    m = pd.read_csv(PUB_BLIND)
+    y_kw = m["keyword_theme"].astype(str).str.strip()
+    y_hu = m["human_theme"].fillna("").astype(str).str.strip()
 
-m = key_df.merge(hum_df[["sample_id", "human_theme"]], on="sample_id", how="left")
-y_kw = m["theme"].astype(str).str.strip()
-y_hu = m["human_theme"].fillna("").astype(str).str.strip()
-
-# Catch missing rows or typos before scoring
 missing = m.loc[y_hu.eq(""), "sample_id"].tolist()
 typos = m.loc[~y_hu.eq("") & ~y_hu.isin(VALID_THEMES), ["sample_id", "human_theme"]]
 if missing:

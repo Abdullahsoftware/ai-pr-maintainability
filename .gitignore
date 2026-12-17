@@ -45,3 +45,15 @@ audit_output.txt
 audit_output2.txt
 new_extra.txt
 new_robustness.txt
+
+# Private / raw data and local coding sheets (never commit)
+.env
+venv/
+__pycache__/
+*.parquet
+data/raw/
+data/processed/*
+!data/processed/pair_ids.csv
+coder1_blind.csv
+coder2_blind.csv
+validation_sheet*.csv
